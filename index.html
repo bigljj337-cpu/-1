@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식물의 구조 퍼즐</title>
+    <!-- 둥글고 귀여운 폰트 사용 -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="no-print">
+            <h1>🌱 식물의 구조 퍼즐 놀이</h1>
+            <p>빈 칸에 알맞은 식물의 부위를 끌어다 놓아보세요!</p>
+            <button id="printBtn" class="print-btn">🖨️ 인쇄하기</button>
+        </header>
+
+        <main class="game-area">
+            <!-- 퍼즐을 맞추는 식물 보드 (왼쪽/중앙) -->
+            <section class="board" id="puzzleBoard">
+                <div class="board-title print-only">식물의 구조</div>
+                
+                <div class="plant-container">
+                    <!-- 꽃 -->
+                    <div class="dropzone" data-part="flower" id="dz-flower" style="top: 5%; left: 35%;">
+                        <div class="dz-label">꽃</div>
+                    </div>
+                    <!-- 잎 -->
+                    <div class="dropzone" data-part="leaf" id="dz-leaf" style="top: 35%; left: 10%;">
+                        <div class="dz-label">잎</div>
+                    </div>
+                    <!-- 열매 -->
+                    <div class="dropzone" data-part="fruit" id="dz-fruit" style="top: 40%; left: 60%;">
+                        <div class="dz-label">열매</div>
+                    </div>
+                    <!-- 줄기 -->
+                    <div class="dropzone" data-part="stem" id="dz-stem" style="top: 50%; left: 35%; height: 120px;">
+                        <div class="dz-label">줄기</div>
+                    </div>
+                    <!-- 뿌리 -->
+                    <div class="dropzone" data-part="root" id="dz-root" style="top: 80%; left: 30%; width: 120px;">
+                        <div class="dz-label">뿌리</div>
+                    </div>
+
+                    <!-- 배경 식물 실루엣 -->
+                    <svg class="bg-silhouette" viewBox="0 0 400 600" width="100%" height="100%" style="position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none;">
+                        <!-- 뿌리 -->
+                        <path d="M 190 440 Q 140 480 110 550 M 190 440 Q 180 500 190 560 M 190 440 Q 230 490 260 540 M 160 480 Q 130 530 140 570 M 210 490 Q 250 540 220 570" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round" fill="none"/>
+                        <!-- 줄기 -->
+                        <path d="M 190 450 L 190 80" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round" fill="none"/>
+                        <!-- 잎 가지와 잎 -->
+                        <path d="M 190 300 Q 140 310 120 270" stroke="#e2e8f0" stroke-width="8" fill="none"/>
+                        <path d="M 120 270 C 90 230 40 230 40 260 C 40 290 90 290 120 270 Z" fill="#e2e8f0" />
+                        <!-- 열매 가지와 열매 -->
+                        <path d="M 190 250 Q 240 240 280 260" stroke="#e2e8f0" stroke-width="8" fill="none"/>
+                        <path d="M 290 240 C 270 240 260 260 260 280 C 260 310 320 310 320 280 C 320 260 310 240 290 240 Z" fill="#e2e8f0" />
+                        <path d="M 285 242 Q 300 220 315 235" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" fill="none"/>
+                        <!-- 꽃 -->
+                        <circle cx="190" cy="80" r="15" fill="#cbd5e1" />
+                        <circle cx="160" cy="80" r="22" fill="#e2e8f0" />
+                        <circle cx="220" cy="80" r="22" fill="#e2e8f0" />
+                        <circle cx="190" cy="50" r="22" fill="#e2e8f0" />
+                        <circle cx="190" cy="110" r="22" fill="#e2e8f0" />
+                        <circle cx="168" cy="58" r="22" fill="#e2e8f0" />
+                        <circle cx="212" cy="58" r="22" fill="#e2e8f0" />
+                        <circle cx="168" cy="102" r="22" fill="#e2e8f0" />
+                        <circle cx="212" cy="102" r="22" fill="#e2e8f0" />
+                    </svg>
+                </div>
+            </section>
+
+            <!-- 퍼즐 조각들이 모여있는 보관함 (오른쪽) -->
+            <section class="bank no-print" id="piecesBank">
+                <h2>퍼즐 조각</h2>
+                <div class="pieces-container">
+                    <!-- 뿌리 (SVG) -->
+                    <div class="piece" draggable="true" data-part="root" id="piece-root">
+                        <svg class="svg-icon" viewBox="0 0 100 100" width="60" height="60">
+                            <!-- 진짜 식물 뿌리 묘사 -->
+                            <path d="M50 10 Q50 30 50 40 Q40 50 30 70 M50 40 Q60 50 70 70 M50 40 Q55 60 45 80 M50 50 Q65 65 75 80 M50 55 Q35 70 20 80" stroke="#8b5ad5" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path class="root-path" d="M50 10 Q50 30 50 40 Q40 50 30 70 M50 40 Q60 50 70 70 M50 40 Q55 60 45 80 M50 50 Q65 65 75 80 M50 55 Q35 70 20 80" stroke="#795548" stroke-width="6" fill="none" stroke-linecap="round"/>
+                            <path class="root-path" d="M40 55 Q35 65 25 70 M60 50 Q65 60 70 65 M50 65 Q55 75 52 85" stroke="#a1887f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </svg>
+                        <span class="piece-name">뿌리</span>
+                    </div>
+
+                    <!-- 꽃 (SVG) -->
+                    <div class="piece" draggable="true" data-part="flower" id="piece-flower">
+                        <svg class="svg-icon" viewBox="0 0 100 100" width="60" height="60">
+                            <!-- 예쁜 꽃 일러스트 -->
+                            <circle cx="50" cy="50" r="30" fill="#f472b6" />
+                            <circle cx="25" cy="50" r="20" fill="#fb7185" />
+                            <circle cx="75" cy="50" r="20" fill="#fb7185" />
+                            <circle cx="50" cy="25" r="20" fill="#fb7185" />
+                            <circle cx="50" cy="75" r="20" fill="#fb7185" />
+                            <circle cx="50" cy="50" r="15" fill="#facc15" />
+                        </svg>
+                        <span class="piece-name">꽃</span>
+                    </div>
+
+                    <!-- 줄기 (SVG) -->
+                    <div class="piece" draggable="true" data-part="stem" id="piece-stem">
+                        <svg class="svg-icon" viewBox="0 0 50 100" width="30" height="60">
+                            <!-- 튼튼한 녹색 줄기 -->
+                            <rect x="15" y="10" width="20" height="80" rx="10" fill="#4ade80" />
+                            <rect x="20" y="10" width="10" height="80" fill="#22c55e" />
+                        </svg>
+                        <span class="piece-name">줄기</span>
+                    </div>
+
+                    <!-- 열매 (SVG) -->
+                    <div class="piece" draggable="true" data-part="fruit" id="piece-fruit">
+                        <svg class="svg-icon" viewBox="0 0 100 100" width="60" height="60">
+                            <!-- 사과 모양 열매 -->
+                            <path d="M50 85 C20 85 10 60 15 35 C20 15 40 10 50 25 C60 10 80 15 85 35 C90 60 80 85 50 85 Z" fill="#ef4444" />
+                            <!-- 꼭지 -->
+                            <path d="M50 25 C50 15 55 5 65 5" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+                            <!-- 잎사귀 -->
+                            <path d="M60 15 C75 10 85 20 70 30" fill="#22c55e" />
+                        </svg>
+                        <span class="piece-name">열매</span>
+                    </div>
+
+                    <!-- 잎 (SVG) -->
+                    <div class="piece" draggable="true" data-part="leaf" id="piece-leaf">
+                        <svg class="svg-icon" viewBox="0 0 100 100" width="60" height="60">
+                            <!-- 나뭇잎 모양 -->
+                            <path d="M50 90 C10 60 5 20 50 5 C95 20 90 60 50 90 Z" fill="#86efac" stroke="#16a34a" stroke-width="3" />
+                            <!-- 잎맥 -->
+                            <path d="M50 5 L50 90" stroke="#16a34a" stroke-width="3" fill="none" />
+                            <path d="M50 30 L70 15 M50 50 L75 35 M50 70 L75 60 M50 30 L30 15 M50 50 L25 35 M50 70 L25 60" stroke="#16a34a" stroke-width="2" fill="none" stroke-linecap="round" />
+                        </svg>
+                        <span class="piece-name">잎</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 정답 피드백 및 애니메이션 팝업 -->
+    <div id="feedbackPopup" class="popup hidden no-print">
+        <div class="popup-content">
+            <!-- 애니메이션 영역 -->
+            <div id="feedbackAnim" class="anim-container"></div>
+            <!-- 글씨 영역 -->
+            <h2 id="feedbackMsg">정답!</h2>
+            <p id="feedbackDesc">설명글</p>
+            
+            <!-- 최종 버튼 (2단계로 넘어갈때 표시됨) -->
+            <button id="nextLevelBtn" class="next-btn hidden">2단계: 꽃의 구조 맞추기 ➡️</button>
+        </div>
+    </div>
+
+    <canvas id="confettiCanvas" class="no-print"></canvas>
+
+    <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꽃의 구조 퍼즐</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./flower.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="no-print">
+            <h1>🌸 2단계: 꽃의 구조 퍼즐</h1>
+            <p>빈 칸에 알맞은 꽃의 부위를 끌어다 놓아보세요!</p>
+            <button id="printBtn" class="print-btn">🖨️ 인쇄하기</button>
+        </header>
+
+        <main class="game-area">
+            <!-- 퍼즐을 맞추는 보드 -->
+            <section class="board" id="puzzleBoard">
+                <div class="board-title print-only">꽃의 구조</div>
+                
+                <div class="flower-container">
+                    <!-- 배경 꽃 실루엣 -->
+                    <svg class="bg-silhouette" viewBox="0 0 400 500" width="100%" height="100%" style="position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none;">
+                        <!-- 꽃잎 -->
+                        <path d="M 200 280 C 100 250 50 100 130 80 C 160 70 190 180 200 280 Z" fill="#f1f5f9" />
+                        <path d="M 200 280 C 300 250 350 100 270 80 C 240 70 210 180 200 280 Z" fill="#f1f5f9" />
+                        <path d="M 200 280 C 150 150 180 20 200 20 C 220 20 250 150 200 280 Z" fill="#f8fafc" />
+                        
+                        <!-- 꽃대 -->
+                        <path d="M 200 400 L 200 500" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" fill="none"/>
+                        <!-- 꽃받침 -->
+                        <path d="M 200 420 C 150 420 120 380 120 380 C 160 400 180 410 200 420 C 220 410 240 400 280 380 C 280 380 250 420 200 420 Z" fill="#cbd5e1" />
+                        
+                        <!-- 수술 -->
+                        <path d="M 180 300 Q 90 280 90 200" stroke="#e2e8f0" stroke-width="6" fill="none" />
+                        <ellipse cx="90" cy="190" rx="15" ry="10" fill="#cbd5e1" />
+                        <path d="M 220 300 Q 310 280 310 200" stroke="#e2e8f0" stroke-width="6" fill="none" />
+                        <ellipse cx="310" cy="190" rx="15" ry="10" fill="#cbd5e1" />
+
+                        <!-- 씨방 -->
+                        <circle cx="200" cy="340" r="45" fill="#e2e8f0" />
+                        
+                        <!-- 암술 -->
+                        <path d="M 200 300 L 200 150" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round" />
+                        <path d="M 180 150 C 180 130 220 130 220 150 Z" fill="#cbd5e1" />
+                    </svg>
+                    <!-- 꽃받침 -->
+                    <div class="dropzone dz-flower" data-part="sepal" id="dz-sepal" style="top: 80%; left: 35%; width: 120px; height: 60px;">
+                        <div class="dz-label">꽃받침</div>
+                    </div>
+                    <!-- 씨방 -->
+                    <div class="dropzone dz-flower" data-part="ovary" id="dz-ovary" style="top: 60%; left: 40%; width: 80px; height: 80px; border-radius: 50%;">
+                        <div class="dz-label">씨방</div>
+                    </div>
+                    <!-- 암술 -->
+                    <div class="dropzone dz-flower" data-part="pistil" id="dz-pistil" style="top: 25%; left: 42%; width: 60px; height: 140px;">
+                        <div class="dz-label">암술</div>
+                    </div>
+                    <!-- 수술 -->
+                    <div class="dropzone dz-flower" data-part="stamen" id="dz-stamen" style="top: 30%; left: 15%; width: 60px; height: 100px;">
+                        <div class="dz-label">수술</div>
+                    </div>
+                    <!-- 꽃잎 -->
+                    <div class="dropzone dz-flower" data-part="petal" id="dz-petal" style="top: 10%; left: 60%; width: 100px; height: 100px;">
+                        <div class="dz-label">꽃잎</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 퍼즐 조각 보관함 -->
+            <section class="bank no-print" id="piecesBank">
+                <h2>퍼즐 조각</h2>
+                <div class="pieces-container">
+                    <!-- 꽃받침 -->
+                    <div class="piece piece-flower" draggable="true" data-part="sepal" id="piece-sepal">
+                        <svg class="svg-icon" viewBox="0 0 100 50" width="80" height="40">
+                            <!-- 초록색 꽃받침 잎 -->
+                            <path d="M50 50 C20 40 10 10 0 0 C30 20 50 30 50 50 Z" fill="#4ade80" />
+                            <path d="M50 50 C80 40 90 10 100 0 C70 20 50 30 50 50 Z" fill="#4ade80" />
+                        </svg>
+                        <span class="piece-name">꽃받침</span>
+                    </div>
+
+                    <!-- 씨방 -->
+                    <div class="piece piece-flower" draggable="true" data-part="ovary" id="piece-ovary">
+                        <svg class="svg-icon" viewBox="0 0 100 100" width="60" height="60">
+                            <!-- 둥근 씨방과 안의 밑씨 -->
+                            <circle cx="50" cy="50" r="40" fill="#bef264" />
+                            <circle cx="40" cy="40" r="8" fill="#facc15" />
+                            <circle cx="60" cy="40" r="8" fill="#facc15" />
+                            <circle cx="50" cy="60" r="8" fill="#facc15" />
+                        </svg>
+                        <span class="piece-name">씨방</span>
+                    </div>
+
+                    <!-- 암술 -->
+                    <div class="piece piece-flower" draggable="true" data-part="pistil" id="piece-pistil">
+                        <svg class="svg-icon" viewBox="0 0 50 150" width="30" height="90">
+                            <!-- 암술머리와 암술대 -->
+                            <path d="M25 0 C10 0 15 15 25 20 C35 15 40 0 25 0 Z" fill="#a3e635" />
+                            <rect x="22" y="18" width="6" height="130" fill="#bef264" />
+                        </svg>
+                        <span class="piece-name">암술</span>
+                    </div>
+
+                    <!-- 수술 -->
+                    <div class="piece piece-flower" draggable="true" data-part="stamen" id="piece-stamen">
+                        <svg class="svg-icon" viewBox="0 0 60 120" width="40" height="80">
+                            <!-- 꽃밥과 수술대 -->
+                            <ellipse cx="30" cy="15" rx="15" ry="10" fill="#facc15" />
+                            <ellipse cx="30" cy="25" rx="15" ry="10" fill="#eab308" />
+                            <rect x="28" y="30" width="4" height="90" fill="#fde047" />
+                        </svg>
+                        <span class="piece-name">수술</span>
+                    </div>
+
+                    <!-- 꽃잎 -->
+                    <div class="piece piece-flower" draggable="true" data-part="petal" id="piece-petal">
+                        <svg class="svg-icon" viewBox="0 0 100 100" width="60" height="60">
+                            <!-- 분홍 꽃잎 1장 -->
+                            <path d="M50 100 C-10 60 10 0 50 0 C90 0 110 60 50 100 Z" fill="#f472b6" />
+                        </svg>
+                        <span class="piece-name">꽃잎</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 정답 피드백 팝업 -->
+    <div id="feedbackPopup" class="popup hidden no-print">
+        <div class="popup-content">
+            <div id="feedbackAnim" class="anim-container"></div>
+            <h2 id="feedbackMsg">정답!</h2>
+            <p id="feedbackDesc">설명글</p>
+            <button id="restartBtn" class="next-btn hidden" style="background:#10b981">처음으로 돌아가기 🔄</button>
+        </div>
+    </div>
+
+    <canvas id="confettiCanvas" class="no-print"></canvas>
+
+    <script src="./flower.js"></script>
+</body>
+</html>
